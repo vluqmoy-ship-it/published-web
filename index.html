@@ -492,7 +492,7 @@
       flex-direction: column;
       align-items: center;
       text-align: center;
-      max-width: 920px;
+      max-width: 1120px;
       margin: 0 auto;
     }
 
@@ -524,11 +524,11 @@
     .hero-notes {
       list-style: none;
       display: flex;
-      flex-wrap: wrap;
+      flex-wrap: nowrap; /* Antes era wrap */
       justify-content: center;
       align-items: center;
-      gap: 1.5rem 1.35rem;
-      max-width: 860px;
+      gap: 1.15rem; /* Un poco menos de hueco horizontal */
+      max-width: 100%; /* Antes era 860px */
       margin: 0 auto 3.25rem;
       padding: 0;
     }
@@ -585,18 +585,20 @@
       transform: translateX(-50%) rotate(3deg);
     }
 
-    .hero-note {
+        .hero-note {
       position: relative;
       display: inline-block;
       background-color: var(--papel-carta);
       background-image: linear-gradient(135deg, rgba(255,255,255,0.45) 0%, rgba(46,26,43,0.03) 100%);
       color: var(--ciruela-noche);
       font-family: var(--font-body);
-      font-size: 0.88rem;
+      font-size: 0.85rem; /* Antes 0.88rem */
       font-weight: 500;
-      padding: 1rem 1.45rem 0.92rem;
+      padding: 0.95rem 1.2rem 0.88rem; /* Antes 1rem 1.45rem 0.92rem */
+      white-space: nowrap; /* Evita que "Rumia y pensamientos intrusivos" se parta en 2 líneas */
       transition: background-color 0.2s ease;
     }
+
 
     /* Cortes irregulares distintos para cada papel */
     .hero-note-wrap:nth-child(1) .hero-note {
@@ -1232,7 +1234,9 @@
       .hero-decor {
         display: none;
       }
-
+       .hero-notes {
+        flex-wrap: wrap;
+      }
       .about-grid,
       .contact-grid {
         grid-template-columns: 1fr;
