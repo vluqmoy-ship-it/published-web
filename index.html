@@ -1678,8 +1678,8 @@
         <div class="contact-card">
           <div class="washi-tape" aria-hidden="true"></div>
 
-          <form id="contactForm">
-            <div class="form-group">
+   <form id="contactForm" action="https://formspree.io/f/xkoyrknw" method="POST">
+  <div class="form-group">
               <label for="nombre">Nombre</label>
               <input type="text" id="nombre" name="nombre" required>
             </div>
@@ -1785,22 +1785,45 @@
       });
     });
 
-    // 3. Formulario de contacto
-    const contactForm = document.getElementById('contactForm');
-    const formConfirmation = document.getElementById('formConfirmation');
-    const resetFormBtn = document.getElementById('resetFormBtn');
+    // 3. Formulario de contacto (conectado a Formspree)
+const contactForm = document.getElementById('contactForm');
+const formConfirmation = document.getElementById('formConfirmation');
+const resetFormBtn = document.getElementById('resetFormBtn');
 
-    contactForm.addEventListener('submit', (e) => {
-      e.preventDefault();
+contactForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const submitBtn = contactForm.querySelector('button[type="submit"]');
+  const originalText = submitBtn.textContent;
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Enviando...';
+
+  try {
+    const response = await fetch(contactForm.action, {
+      method: contactForm.method,
+      body: new FormData(contactForm),
+      headers: { 'Accept': 'application/json' }
+    });
+
+    if (response.ok) {
       contactForm.style.display = 'none';
       formConfirmation.classList.add('is-visible');
-    });
+    } else {
+      alert('No se pudo enviar el mensaje. Inténtalo de nuevo o escríbeme a contacto@serelpis.com.');
+    }
+  } catch (error) {
+    alert('Error de conexión. Inténtalo de nuevo o escríbeme a contacto@serelpis.com.');
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = originalText;
+  }
+});
 
-    resetFormBtn.addEventListener('click', () => {
-      contactForm.reset();
-      formConfirmation.classList.remove('is-visible');
-      contactForm.style.display = 'block';
-    });
+resetFormBtn.addEventListener('click', () => {
+  contactForm.reset();
+  formConfirmation.classList.remove('is-visible');
+  contactForm.style.display = 'block';
+});
+
   </script>
 </body>
 </html>
